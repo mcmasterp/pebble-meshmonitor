@@ -1,0 +1,40 @@
+{
+  "name": "meshmonitor-pebble",
+  "author": "meshmonitor-pebble contributors",
+  "version": "1.0.0",
+  "description": "Read and send mesh messages from a Pebble through a self-hosted MeshMonitor server",
+  "keywords": ["pebble-app", "meshtastic", "meshcore", "meshmonitor"],
+  "private": true,
+  "license": "MIT",
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/app.test.js"
+  },
+  "pebble": {
+    "displayName": "MeshMonitor",
+    "uuid": "7c1de0a4-52b7-4f0c-9a3e-6d1f0b9c4e27",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": ["aplite", "basalt", "chalk", "diorite", "emery", "flint", "gabbro"],
+    "watchapp": { "watchface": false },
+    "capabilities": ["configurable"],
+    "usesPermissions": [
+      {
+        "name": "LocalNetwork",
+        "reason": "To reach a MeshMonitor server on your own network",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "reason": "To reach a MeshMonitor server that has a public address"
+      }
+    ],
+    "messageKeys": [
+      "Cmd", "Req", "Kind", "Handle", "Cursor", "Text", "Reply", "React", "Action",
+      "MaxRows", "MaxBytes", "Chunk",
+      "Count", "Flags", "Next", "Title", "Data", "Ok",
+      "State", "UnreadCh", "UnreadDm", "Vibe"
+    ],
+    "resources": { "media": [] }
+  }
+}
